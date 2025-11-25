@@ -1,0 +1,169 @@
+/* --- 0. 기본 초기화 및 폰트 설정 --- */
+body {
+    font-family: 'Noto Sans KR', sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #333;
+    font-size: 16px;
+    line-height: 1.6;
+    background-color: #fff;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    /* 모든 주요 콘텐츠의 좌우 여백 기준을 20px로 통일하여 가운데 정렬 및 튀어나옴 방지 */
+    padding: 0 20px; 
+}
+
+/* --- 1. 헤더/네비게이션 스타일 --- */
+.header {
+    display: flex;
+    justify-content: flex-end;
+    padding: 20px 40px;
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 10;
+}
+
+.nav a {
+    text-decoration: none;
+    color: #333;
+    margin-left: 20px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* --- 2. 소개 섹션 스타일 --- */
+.intro-section {
+    padding-top: 100px;
+    max-width: 500px;
+    margin-bottom: 50px;
+    /* 왼쪽 시작점을 20px로 맞춰 통일감을 높입니다. */
+    padding-left: 20px; 
+}
+
+/* ... (나머지 폰트 스타일 생략) ... */
+
+
+/* --- 3. Current Exhibition (상단 2개 이미지) 스타일 --- */
+.current-exhibition {
+    /* container와 동일한 20px 패딩으로 중앙 정렬 */
+    padding: 0 20px; 
+    margin-bottom: 50px;
+}
+
+.exhibition-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.exhibition-item img {
+    width: 100%;
+    /* 높이를 고정하여 꽉 찬 느낌을 줍니다. */
+    height: 350px; 
+    display: block;
+    margin-bottom: 10px;
+    /* 💥 사진 꽉 채우기: 칸을 채우면서 짤릴 수 있습니다. */
+    object-fit: cover; 
+}
+
+/* ... 캡션/날짜 스타일 생략 ... */
+
+
+/* --- 4. 중앙 6개 이미지 그리드 섹션 스타일 (꽉 채우기, 간격 제거) --- */
+.center-grid-section {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); 
+    /* 높이 200px 유지 */
+    grid-template-rows: repeat(2, 200px); 
+    
+    /* 💥 회색 테두리/간격 제거 */
+    gap: 0; 
+    background-color: transparent; 
+    
+    margin-bottom: 50px;
+    /* container와 동일한 20px 패딩으로 중앙 정렬 */
+    padding: 0 20px; 
+}
+
+.grid-item {
+    background-color: #fff; 
+    overflow: hidden; 
+    padding: 0; 
+    /* 아이템 구분을 위해 미세한 경계선만 남깁니다. */
+    border: 1px solid #eee; 
+}
+
+.grid-item img {
+    width: 100%;
+    height: 100%;
+    /* 💥 사진 꽉 채우기: 칸을 채우면서 짤릴 수 있습니다. */
+    object-fit: cover; 
+    display: block;
+    opacity: 1; 
+}
+
+/* --- 5. 하단 섹션 (추가 이미지 및 About 정보) 스타일 --- */
+.lower-section {
+    /* container와 동일한 20px 패딩으로 중앙 정렬 */
+    padding: 0 20px; 
+    margin-bottom: 50px;
+}
+
+.lower-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px; /* 하단 섹션은 캡션이 있으므로 간격을 유지합니다. */
+}
+
+.lower-item {
+    padding-bottom: 20px;
+    display: flex; 
+    flex-direction: column;
+}
+
+.lower-item img {
+    width: 100%;
+    /* 상단 이미지와 비슷하거나 적절한 높이 설정 */
+    height: 350px; 
+    display: block;
+    margin-bottom: 10px; 
+    background-color: #fff; 
+    /* 💥 사진 꽉 채우기: 칸을 채우면서 짤릴 수 있습니다. */
+    object-fit: cover; 
+}
+
+/* ... (About 정보, 푸터 스타일 생략) ... */
+
+
+/* --- 7. 모바일 반응형 디자인 (768px 이하) --- */
+@media (max-width: 768px) {
+    /* ... (생략된 모바일 기본 스타일) ... */
+
+    .exhibition-grid,
+    .lower-grid {
+        grid-template-columns: 1fr; 
+    }
+
+    .current-exhibition,
+    .lower-section {
+        padding: 0 20px; 
+    }
+
+    .center-grid-section {
+        grid-template-columns: repeat(2, 1fr); 
+        grid-template-rows: repeat(3, 180px); /* 모바일 높이 약간 조정 */
+        padding: 0 20px;
+    }
+    
+    .exhibition-item img,
+    .lower-item img {
+        height: 250px; /* 모바일에서 높이를 줄여 화면에 더 잘 맞도록 */
+        object-fit: cover;
+    }
+
+    /* ... (푸터 스타일 생략) ... */
+}
